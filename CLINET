@@ -1,0 +1,42 @@
+import socket
+import threading
+import tkinter as tk
+
+def receive_messages():
+    while True:
+        try:
+            msg = client.recv(1024).decode()
+            chat_box.config(state=tk.NORMAL)
+            chat_box.insert(tk.END, f"Server: {msg}\n")
+            chat_box.config(state=tk.DISABLED)
+        except:
+            break
+
+def send_message():
+    msg = message_entry.get()
+    client.send(msg.encode())
+    chat_box.config(state=tk.NORMAL)
+    chat_box.insert(tk.END, f"You: {msg}\n")
+    chat_box.config(state=tk.DISABLED)
+    message_entry.delete(0, tk.END)
+
+# Networking setup
+client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server_ip = input("Enter Server IP: ")
+client.connect((server_ip, 10.43.121.52:9999))
+print(f"Connected to server {server_10.43.121.52:9999}")
+
+# GUI setup
+root = tk.Tk()
+root.title('Client Chat')
+chat_box = tk.Text(root, state=tk.DISABLED, width=50, height=20, bg="#FEF9E7")
+chat_box.pack()
+message_entry = tk.Entry(root, width=40)
+message_entry.pack(side=tk.LEFT)
+send_button = tk.Button(root, text='Send', command=send_message)
+send_button.pack(side=tk.RIGHT)
+
+threading.Thread(target=receive_messages, daemon=True).start()
+root.mainloop()
+client.close()
+
